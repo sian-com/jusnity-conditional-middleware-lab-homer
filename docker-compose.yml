@@ -1,0 +1,22 @@
+name: jusnity-conditional-middleware-lab
+
+services:
+  console:
+    build: ./app
+    environment:
+      # 署名鍵。何も渡さなければ空のまま（初期状態）
+      SIGNING_KEY: ${LAB_SIGNING_KEY:-}
+      # SIGNING_KEY を渡さないときに読む鍵ファイル
+      SIGNING_KEY_FILE: /data/signing.key
+      STAFF_PASSWORD: ${LAB_STAFF_PASSWORD:-lab-staff-demo-pass}
+      ADMIN_PASSWORD: ${LAB_ADMIN_PASSWORD:-lab-admin-demo-pass}
+      PARTNER_PASSWORD: ${LAB_PARTNER_PASSWORD:-lab-partner-demo-pass}
+    volumes:
+      - console-data:/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:${LAB_PORT:-58060}:8080"
+
+volumes:
+  console-data: {}

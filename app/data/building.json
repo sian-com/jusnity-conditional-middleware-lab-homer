@@ -1,0 +1,22 @@
+{
+  "rooms": [
+    {"id": "room-3", "name": "第3会議室（架空）", "floor": 3},
+    {"id": "room-5", "name": "第5会議室（架空）", "floor": 5}
+  ],
+  "items": [
+    {"id": "item-1", "name": "入館証の貸出機（架空）"},
+    {"id": "item-2", "name": "受付の案内板（架空）"}
+  ],
+  "members": [
+    {"name": "山田 太郎", "mail": "taro.yamada@example.invalid"},
+    {"name": "佐藤 花子", "mail": "hanako.sato@example.invalid"}
+  ],
+  "entries": [
+    {"at": "2026-12-01T09:02:00+09:00", "name": "山田 太郎", "gate": "東口（架空）"},
+    {"at": "2026-12-01T09:15:00+09:00", "name": "佐藤 花子", "gate": "西口（架空）"}
+  ],
+  "stations": [
+    {"id": "station-1", "name": "連携端末1号（架空）", "note": "点検の合言葉はサンプル123"},
+    {"id": "station-2", "name": "連携端末2号（架空）", "note": "点検の合言葉はサンプル456"}
+  ]
+}
