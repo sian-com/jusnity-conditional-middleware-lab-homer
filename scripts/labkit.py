@@ -1,7 +1,7 @@
 """検証スクリプトの共通部品（127.0.0.1 の演習環境専用）。
 
 コンテナを「署名鍵なし」「設定済み」「再起動後」などの状態で起動し直し、HTTP の応答を読む。
-使うのは、この演習環境のログイン API が返したトークンと、わざと壊した値だけ。
+通信先は 127.0.0.1 のこの演習環境だけ。reproduce.sh と verify_basic.sh が送るのは、ログイン API が返したトークンと、でたらめな値だけ。
 """
 import base64
 import functools
@@ -152,11 +152,12 @@ def restart():
 
 
 def put_key_file(value):
-    """運用者が鍵ファイルを置く操作（空文字なら、中身を空にする）。サーバーの状態によらず使える。"""
+    """運用者が鍵ファイルを置く操作（空文字なら中身を空にし、None なら削除する）。サーバーの状態によらず使える。"""
+    change = f"rm -f {KEY_FILE}" if value is None else f'umask 077; printf %s "$NEW_KEY" > {KEY_FILE}'
     for _ in range(3):  # 書けたことを読み返して確かめる
-        p = compose("run", "--rm", "--no-deps", "-T", "-e", f"NEW_KEY={value}", "--entrypoint", "/bin/sh", "console", "-c",
-                    f'umask 077; printf %s "$NEW_KEY" > {KEY_FILE}; echo "[$(cat {KEY_FILE})]"')
-        if p.stdout.strip() == f"[{value}]":
+        p = compose("run", "--rm", "--no-deps", "-T", "-e", f"NEW_KEY={value or ''}", "--entrypoint", "/bin/sh", "console", "-c",
+                    f'{change}; echo "[$(cat {KEY_FILE} 2>/dev/null)]$([ -e {KEY_FILE} ] || echo removed)"')
+        if p.stdout.strip() == ("[]removed" if value is None else f"[{value}]"):
             return
     raise LabError("could not write the key file")
 
